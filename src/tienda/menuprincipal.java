@@ -11,11 +11,10 @@ import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import ventanas.*;
 
-public class FrmPrincipal extends JFrame {
-
-    private static final long serialVersionUID = 1L;
+public class menuprincipal extends JFrame {
     
-    public static String modelo0 = "Samsung Galaxy S24";
+    private static final long serialVersionUID = 1L;
+	public static String modelo0 = "Samsung Galaxy S24";
     public static double precio0 = 3499.0;
     public static int almacenamiento0 = 256;
     public static double ancho0 = 7.06;
@@ -67,7 +66,7 @@ public class FrmPrincipal extends JFrame {
     public static void main(String[] args) {
         EventQueue.invokeLater(() -> {
             try {
-                FrmPrincipal frame = new FrmPrincipal();
+                menuprincipal frame = new menuprincipal();
                 frame.setVisible(true);
             } catch (Exception e) {
                 e.printStackTrace();
@@ -75,7 +74,7 @@ public class FrmPrincipal extends JFrame {
         });
     }
 
-    public FrmPrincipal() {
+    public menuprincipal() {
         setTitle("Tienda 1.0 - Venta de Celulares");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setBounds(100, 100, 650, 420);
@@ -96,15 +95,15 @@ public class FrmPrincipal extends JFrame {
         menuBar.add(mnEquipos);
 
         JMenuItem mntmConsultar = new JMenuItem("Consultar equipo");
-        mntmConsultar.addActionListener(e -> mostrarVentana(new FrmConsultar()));
+        mntmConsultar.addActionListener(e -> mostrarVentana(new Consultar()));
         mnEquipos.add(mntmConsultar);
 
         JMenuItem mntmModificar = new JMenuItem("Modificar equipo");
-        mntmModificar.addActionListener(e -> mostrarVentana(new FrmModificar()));
+        mntmModificar.addActionListener(e -> mostrarVentana(new Modificar()));
         mnEquipos.add(mntmModificar);
 
         JMenuItem mntmListar = new JMenuItem("Listar equipos");
-        mntmListar.addActionListener(e -> mostrarVentana(new FrmListar()));
+        mntmListar.addActionListener(e -> mostrarVentana(new Listar()));
         mnEquipos.add(mntmListar);
 
         
@@ -112,26 +111,26 @@ public class FrmPrincipal extends JFrame {
         menuBar.add(mnVentas);
 
         JMenuItem mntmVender = new JMenuItem("Vender");
-        mntmVender.addActionListener(e -> mostrarVentana(new FrmVender()));
+        mntmVender.addActionListener(e -> mostrarVentana(new Vender()));
         mnVentas.add(mntmVender);
 
         JMenu mnConfiguracion = new JMenu("Configuración");
         menuBar.add(mnConfiguracion);
 
         JMenuItem mntmDescuentos = new JMenuItem("Configurar descuentos");
-        mntmDescuentos.addActionListener(e -> mostrarVentana(new FrmConfigurarDescuentos()));
+        mntmDescuentos.addActionListener(e -> mostrarVentana(new Configurardescuentos()));
         mnConfiguracion.add(mntmDescuentos);
 
         JMenuItem mntmObsequios = new JMenuItem("Configurar obsequios");
-        mntmObsequios.addActionListener(e -> mostrarVentana(new FrmConfigurarObsequios()));
+        mntmObsequios.addActionListener(e -> mostrarVentana(new Configurarobsequios()));
         mnConfiguracion.add(mntmObsequios);
 
-        // Menú Ayuda
+       
         JMenu mnAyuda = new JMenu("Ayuda");
         menuBar.add(mnAyuda);
 
         JMenuItem mntmAcerca = new JMenuItem("Acerca de Tienda");
-        mntmAcerca.addActionListener(e -> mostrarVentana(new FrmAcercaDe()));
+        mntmAcerca.addActionListener(e -> mostrarVentana(new Acercade()));
         mnAyuda.add(mntmAcerca);
     }
 
@@ -147,7 +146,7 @@ public class FrmPrincipal extends JFrame {
    
     public static void restringirSoloEnteros(JTextField campo) {
         campo.addKeyListener(new KeyAdapter() {
-            @Override
+          
             public void keyTyped(KeyEvent e) {
                 char c = e.getKeyChar();
                 if (!Character.isDigit(c)) {
@@ -159,7 +158,7 @@ public class FrmPrincipal extends JFrame {
 
     public static void restringirSoloDecimales(JTextField campo) {
         campo.addKeyListener(new KeyAdapter() {
-            @Override
+            
             public void keyTyped(KeyEvent e) {
                 char c = e.getKeyChar();
                 if (Character.isDigit(c)) {

@@ -2,9 +2,9 @@ package ventanas;
 
 import java.awt.EventQueue;
 import javax.swing.*;
-import tienda.FrmPrincipal;
+import tienda.menuprincipal;
 
-public class FrmVender extends JFrame {
+public class Vender extends JFrame {
 
     private static final long serialVersionUID = 1L;
     private JComboBox<String> cboModelo;
@@ -14,7 +14,7 @@ public class FrmVender extends JFrame {
     public static void main(String[] args) {
         EventQueue.invokeLater(() -> {
             try {
-                FrmVender frame = new FrmVender();
+                Vender frame = new Vender();
                 frame.setVisible(true);
             } catch (Exception e) {
                 e.printStackTrace();
@@ -22,7 +22,7 @@ public class FrmVender extends JFrame {
         });
     }
 
-    public FrmVender() {
+    public Vender() {
         setTitle("Vender");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setBounds(100, 100, 450, 360);
@@ -33,8 +33,8 @@ public class FrmVender extends JFrame {
         getContentPane().add(lblModelo);
 
         cboModelo = new JComboBox<>(new String[] {
-            FrmPrincipal.modelo0, FrmPrincipal.modelo1, FrmPrincipal.modelo2,
-            FrmPrincipal.modelo3, FrmPrincipal.modelo4
+            menuprincipal.modelo0, menuprincipal.modelo1, menuprincipal.modelo2,
+            menuprincipal.modelo3, menuprincipal.modelo4
         });
         cboModelo.setBounds(105, 17, 195, 25);
         cboModelo.addActionListener(e -> mostrarPrecioUnitario());
@@ -55,7 +55,7 @@ public class FrmVender extends JFrame {
 
         txtCantidad = new JTextField();
         txtCantidad.setBounds(105, 87, 195, 25);
-        FrmPrincipal.restringirSoloEnteros(txtCantidad);
+        menuprincipal.restringirSoloEnteros(txtCantidad);
         getContentPane().add(txtCantidad);
 
         JButton btnVender = new JButton("Vender");
@@ -85,7 +85,7 @@ public class FrmVender extends JFrame {
 
     private void procesarVenta() {
         if (txtCantidad.getText().trim().isEmpty()) {
-            FrmPrincipal.mostrarError(this, "Ingrese una cantidad antes de vender.");
+            menuprincipal.mostrarError(this, "Ingrese una cantidad antes de vender.");
             return;
         }
 
@@ -93,11 +93,11 @@ public class FrmVender extends JFrame {
         try {
             cantidad = Integer.parseInt(txtCantidad.getText().trim());
             if (cantidad <= 0) {
-                FrmPrincipal.mostrarError(this, "La cantidad debe ser un número entero mayor a cero.");
+                menuprincipal.mostrarError(this, "La cantidad debe ser un número entero mayor a cero.");
                 return;
             }
         } catch (NumberFormatException ex) {
-            FrmPrincipal.mostrarError(this, "Ingrese una cantidad entera válida (sin letras).");
+            menuprincipal.mostrarError(this, "Ingrese una cantidad entera válida (sin letras).");
             return;
         }
 
@@ -115,21 +115,21 @@ public class FrmVender extends JFrame {
 
     private String obtenerModelo(int indice) {
         switch (indice) {
-            case 0: return FrmPrincipal.modelo0;
-            case 1: return FrmPrincipal.modelo1;
-            case 2: return FrmPrincipal.modelo2;
-            case 3: return FrmPrincipal.modelo3;
-            default: return FrmPrincipal.modelo4;
+            case 0: return menuprincipal.modelo0;
+            case 1: return menuprincipal.modelo1;
+            case 2: return menuprincipal.modelo2;
+            case 3: return menuprincipal.modelo3;
+            default: return menuprincipal.modelo4;
         }
     }
 
     private double obtenerPrecio(int indice) {
         switch (indice) {
-            case 0: return FrmPrincipal.precio0;
-            case 1: return FrmPrincipal.precio1;
-            case 2: return FrmPrincipal.precio2;
-            case 3: return FrmPrincipal.precio3;
-            default: return FrmPrincipal.precio4;
+            case 0: return menuprincipal.precio0;
+            case 1: return menuprincipal.precio1;
+            case 2: return menuprincipal.precio2;
+            case 3: return menuprincipal.precio3;
+            default: return menuprincipal.precio4;
         }
     }
 
@@ -140,13 +140,13 @@ public class FrmVender extends JFrame {
     private double calcularImporteDescuento(double importeCompra, int cantidad) {
         double porcentaje;
         if (cantidad <= 5) {
-            porcentaje = FrmPrincipal.porcentaje1;
+            porcentaje = menuprincipal.porcentaje1;
         } else if (cantidad <= 10) {
-            porcentaje = FrmPrincipal.porcentaje2;
+            porcentaje = menuprincipal.porcentaje2;
         } else if (cantidad <= 15) {
-            porcentaje = FrmPrincipal.porcentaje3;
+            porcentaje = menuprincipal.porcentaje3;
         } else {
-            porcentaje = FrmPrincipal.porcentaje4;
+            porcentaje = menuprincipal.porcentaje4;
         }
         return importeCompra * (porcentaje / 100.0);
     }
@@ -157,11 +157,11 @@ public class FrmVender extends JFrame {
 
     private String determinarObsequio(int cantidad) {
         if (cantidad == 1) {
-            return FrmPrincipal.obsequio1;
+            return menuprincipal.obsequio1;
         } else if (cantidad <= 5) {
-            return FrmPrincipal.obsequio2;
+            return menuprincipal.obsequio2;
         } else {
-            return FrmPrincipal.obsequio3;
+            return menuprincipal.obsequio3;
         }
     }
 
@@ -178,14 +178,14 @@ public class FrmVender extends JFrame {
     }
 
     private void registrarAvanceVentas(double importePagar) {
-        FrmPrincipal.contadorVentas++;
-        FrmPrincipal.importeTotalGeneral += importePagar;
+        menuprincipal.contadorVentas++;
+        menuprincipal.importeTotalGeneral += importePagar;
 
-        if (FrmPrincipal.contadorVentas % 5 == 0) {
-            double porcentajeCuota = (FrmPrincipal.importeTotalGeneral / FrmPrincipal.cuotaDiaria) * 100.0;
+        if (menuprincipal.contadorVentas % 5 == 0) {
+            double porcentajeCuota = (menuprincipal.importeTotalGeneral / menuprincipal.cuotaDiaria) * 100.0;
             String mensaje = String.format(
                 "Venta Nro. %d\nImporte total general acumulado : S/. %.2f\nPorcentaje de la cuota diaria : %.2f%%",
-                FrmPrincipal.contadorVentas, FrmPrincipal.importeTotalGeneral, porcentajeCuota
+                menuprincipal.contadorVentas, menuprincipal.importeTotalGeneral, porcentajeCuota
             );
             JOptionPane.showMessageDialog(this, mensaje, "Avance de ventas", JOptionPane.INFORMATION_MESSAGE);
         }

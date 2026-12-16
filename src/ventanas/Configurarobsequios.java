@@ -2,9 +2,9 @@ package ventanas;
 
 import java.awt.EventQueue;
 import javax.swing.*;
-import tienda.FrmPrincipal;
+import tienda.menuprincipal;
 
-public class FrmConfigurarObsequios extends JFrame {
+public class Configurarobsequios extends JFrame {
 
     private static final long serialVersionUID = 1L;
     private JTextField txtObs1, txtObs2, txtObs3;
@@ -12,7 +12,7 @@ public class FrmConfigurarObsequios extends JFrame {
     public static void main(String[] args) {
         EventQueue.invokeLater(() -> {
             try {
-                FrmConfigurarObsequios frame = new FrmConfigurarObsequios();
+                Configurarobsequios frame = new Configurarobsequios();
                 frame.setVisible(true);
             } catch (Exception e) {
                 e.printStackTrace();
@@ -20,15 +20,15 @@ public class FrmConfigurarObsequios extends JFrame {
         });
     }
 
-    public FrmConfigurarObsequios() {
+    public Configurarobsequios() {
         setTitle("Configurar obsequios");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setBounds(100, 100, 420, 190);
         getContentPane().setLayout(null);
 
-        txtObs1 = crearFila("1 unidad", FrmPrincipal.obsequio1, 20);
-        txtObs2 = crearFila("2 a 5 unidades", FrmPrincipal.obsequio2, 55);
-        txtObs3 = crearFila("6 a más unidades", FrmPrincipal.obsequio3, 90);
+        txtObs1 = crearFila("1 unidad", menuprincipal.obsequio1, 20);
+        txtObs2 = crearFila("2 a 5 unidades", menuprincipal.obsequio2, 55);
+        txtObs3 = crearFila("6 a más unidades", menuprincipal.obsequio3, 90);
 
         JButton btnAceptar = new JButton("Aceptar");
         btnAceptar.setBounds(300, 17, 90, 25);
@@ -58,13 +58,13 @@ public class FrmConfigurarObsequios extends JFrame {
         String o3 = txtObs3.getText().trim();
 
         if (o1.isEmpty() || o2.isEmpty() || o3.isEmpty()) {
-            FrmPrincipal.mostrarError(this, "Ningún obsequio puede quedar vacío.");
+            menuprincipal.mostrarError(this, "Ningún obsequio puede quedar vacío.");
             return;
         }
 
-        FrmPrincipal.obsequio1 = o1;
-        FrmPrincipal.obsequio2 = o2;
-        FrmPrincipal.obsequio3 = o3;
+        menuprincipal.obsequio1 = o1;
+        menuprincipal.obsequio2 = o2;
+        menuprincipal.obsequio3 = o3;
         dispose();
     }
 }

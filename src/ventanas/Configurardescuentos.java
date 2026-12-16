@@ -2,9 +2,9 @@ package ventanas;
 
 import java.awt.EventQueue;
 import javax.swing.*;
-import tienda.FrmPrincipal;
+import tienda.menuprincipal;
 
-public class FrmConfigurarDescuentos extends JFrame {
+public class Configurardescuentos extends JFrame {
 
     private static final long serialVersionUID = 1L;
     private JTextField txtP1, txtP2, txtP3, txtP4;
@@ -12,7 +12,7 @@ public class FrmConfigurarDescuentos extends JFrame {
     public static void main(String[] args) {
         EventQueue.invokeLater(() -> {
             try {
-                FrmConfigurarDescuentos frame = new FrmConfigurarDescuentos();
+                Configurardescuentos frame = new Configurardescuentos();
                 frame.setVisible(true);
             } catch (Exception e) {
                 e.printStackTrace();
@@ -20,16 +20,16 @@ public class FrmConfigurarDescuentos extends JFrame {
         });
     }
 
-    public FrmConfigurarDescuentos() {
+    public Configurardescuentos() {
         setTitle("Configurar porcentajes de descuento");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setBounds(100, 100, 410, 220);
         getContentPane().setLayout(null);
 
-        txtP1 = crearFila("1 a 5 unidades", FrmPrincipal.porcentaje1, 20);
-        txtP2 = crearFila("6 a 10 unidades", FrmPrincipal.porcentaje2, 55);
-        txtP3 = crearFila("11 a 15 unidades", FrmPrincipal.porcentaje3, 90);
-        txtP4 = crearFila("Más de 15 unidades", FrmPrincipal.porcentaje4, 125);
+        txtP1 = crearFila("1 a 5 unidades", menuprincipal.porcentaje1, 20);
+        txtP2 = crearFila("6 a 10 unidades", menuprincipal.porcentaje2, 55);
+        txtP3 = crearFila("11 a 15 unidades", menuprincipal.porcentaje3, 90);
+        txtP4 = crearFila("Más de 15 unidades", menuprincipal.porcentaje4, 125);
 
         JButton btnAceptar = new JButton("Aceptar");
         btnAceptar.setBounds(290, 17, 90, 25);
@@ -49,7 +49,7 @@ public class FrmConfigurarDescuentos extends JFrame {
 
         JTextField txt = new JTextField(String.valueOf(valor));
         txt.setBounds(160, y - 3, 80, 25);
-        FrmPrincipal.restringirSoloDecimales(txt);
+        menuprincipal.restringirSoloDecimales(txt);
         getContentPane().add(txt);
 
         JLabel lblPorc = new JLabel("%");
@@ -62,7 +62,7 @@ public class FrmConfigurarDescuentos extends JFrame {
     private void guardarDescuentos() {
         if (txtP1.getText().trim().isEmpty() || txtP2.getText().trim().isEmpty() ||
             txtP3.getText().trim().isEmpty() || txtP4.getText().trim().isEmpty()) {
-            FrmPrincipal.mostrarError(this, "Complete todos los porcentajes antes de guardar.");
+            menuprincipal.mostrarError(this, "Complete todos los porcentajes antes de guardar.");
             return;
         }
 
@@ -73,17 +73,17 @@ public class FrmConfigurarDescuentos extends JFrame {
             double p4 = Double.parseDouble(txtP4.getText().trim());
 
             if (p1 < 0 || p2 < 0 || p3 < 0 || p4 < 0 || p1 > 100 || p2 > 100 || p3 > 100 || p4 > 100) {
-                FrmPrincipal.mostrarError(this, "Los porcentajes deben estar entre 0 y 100.");
+                menuprincipal.mostrarError(this, "Los porcentajes deben estar entre 0 y 100.");
                 return;
             }
 
-            FrmPrincipal.porcentaje1 = p1;
-            FrmPrincipal.porcentaje2 = p2;
-            FrmPrincipal.porcentaje3 = p3;
-            FrmPrincipal.porcentaje4 = p4;
+            menuprincipal.porcentaje1 = p1;
+            menuprincipal.porcentaje2 = p2;
+            menuprincipal.porcentaje3 = p3;
+            menuprincipal.porcentaje4 = p4;
             dispose();
         } catch (NumberFormatException ex) {
-            FrmPrincipal.mostrarError(this, "Ingrese porcentajes numéricos válidos.");
+            menuprincipal.mostrarError(this, "Ingrese porcentajes numéricos válidos.");
         }
     }
 }

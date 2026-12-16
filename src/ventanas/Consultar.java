@@ -2,9 +2,9 @@ package ventanas;
 
 import java.awt.EventQueue;
 import javax.swing.*;
-import tienda.FrmPrincipal;
+import tienda.menuprincipal;
 
-public class FrmConsultar extends JFrame {
+public class Consultar extends JFrame {
 
     private static final long serialVersionUID = 1L;
     private JComboBox<String> cboModelo;
@@ -13,7 +13,7 @@ public class FrmConsultar extends JFrame {
     public static void main(String[] args) {
         EventQueue.invokeLater(() -> {
             try {
-                FrmConsultar frame = new FrmConsultar();
+                Consultar frame = new Consultar();
                 frame.setVisible(true);
             } catch (Exception e) {
                 e.printStackTrace();
@@ -21,7 +21,7 @@ public class FrmConsultar extends JFrame {
         });
     }
 
-    public FrmConsultar() {
+    public Consultar() {
         setTitle("Consultar equipo");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setBounds(100, 100, 430, 295);
@@ -32,8 +32,8 @@ public class FrmConsultar extends JFrame {
         getContentPane().add(lblModelo);
 
         cboModelo = new JComboBox<>(new String[] {
-            FrmPrincipal.modelo0, FrmPrincipal.modelo1, FrmPrincipal.modelo2,
-            FrmPrincipal.modelo3, FrmPrincipal.modelo4
+            menuprincipal.modelo0, menuprincipal.modelo1, menuprincipal.modelo2,
+            menuprincipal.modelo3, menuprincipal.modelo4
         });
         cboModelo.setBounds(140, 22, 165, 25);
         cboModelo.addActionListener(e -> mostrarDatosModelo(cboModelo.getSelectedIndex()));
@@ -68,19 +68,19 @@ public class FrmConsultar extends JFrame {
     private void mostrarDatosModelo(int indice) {
         switch (indice) {
             case 0:
-                cargarCampos(FrmPrincipal.precio0, FrmPrincipal.almacenamiento0, FrmPrincipal.ancho0, FrmPrincipal.alto0, FrmPrincipal.grosor0);
+                cargarCampos(menuprincipal.precio0, menuprincipal.almacenamiento0, menuprincipal.ancho0, menuprincipal.alto0, menuprincipal.grosor0);
                 break;
             case 1:
-                cargarCampos(FrmPrincipal.precio1, FrmPrincipal.almacenamiento1, FrmPrincipal.ancho1, FrmPrincipal.alto1, FrmPrincipal.grosor1);
+                cargarCampos(menuprincipal.precio1, menuprincipal.almacenamiento1, menuprincipal.ancho1, menuprincipal.alto1, menuprincipal.grosor1);
                 break;
             case 2:
-                cargarCampos(FrmPrincipal.precio2, FrmPrincipal.almacenamiento2, FrmPrincipal.ancho2, FrmPrincipal.alto2, FrmPrincipal.grosor2);
+                cargarCampos(menuprincipal.precio2, menuprincipal.almacenamiento2, menuprincipal.ancho2, menuprincipal.alto2, menuprincipal.grosor2);
                 break;
             case 3:
-                cargarCampos(FrmPrincipal.precio3, FrmPrincipal.almacenamiento3, FrmPrincipal.ancho3, FrmPrincipal.alto3, FrmPrincipal.grosor3);
+                cargarCampos(menuprincipal.precio3, menuprincipal.almacenamiento3, menuprincipal.ancho3, menuprincipal.alto3, menuprincipal.grosor3);
                 break;
             case 4:
-                cargarCampos(FrmPrincipal.precio4, FrmPrincipal.almacenamiento4, FrmPrincipal.ancho4, FrmPrincipal.alto4, FrmPrincipal.grosor4);
+                cargarCampos(menuprincipal.precio4, menuprincipal.almacenamiento4, menuprincipal.ancho4, menuprincipal.alto4, menuprincipal.grosor4);
                 break;
         }
     }

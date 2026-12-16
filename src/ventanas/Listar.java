@@ -2,9 +2,9 @@ package ventanas;
 
 import java.awt.EventQueue;
 import javax.swing.*;
-import tienda.FrmPrincipal;
+import tienda.menuprincipal;
 
-public class FrmListar extends JFrame {
+public class Listar extends JFrame {
 
     private static final long serialVersionUID = 1L;
     private JTextArea txtReporte;
@@ -12,7 +12,7 @@ public class FrmListar extends JFrame {
     public static void main(String[] args) {
         EventQueue.invokeLater(() -> {
             try {
-                FrmListar frame = new FrmListar();
+                Listar frame = new Listar();
                 frame.setVisible(true);
             } catch (Exception e) {
                 e.printStackTrace();
@@ -20,7 +20,7 @@ public class FrmListar extends JFrame {
         });
     }
 
-    public FrmListar() {
+    public Listar() {
         setTitle("Listado de equipos");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setBounds(100, 100, 460, 380);
@@ -47,11 +47,11 @@ public class FrmListar extends JFrame {
 
     private void listarEquipos() {
         txtReporte.setText("LISTADO DE CELULARES\n\n");
-        imprimirEquipo(FrmPrincipal.modelo0, FrmPrincipal.precio0, FrmPrincipal.almacenamiento0, FrmPrincipal.grosor0, FrmPrincipal.ancho0, FrmPrincipal.alto0);
-        imprimirEquipo(FrmPrincipal.modelo1, FrmPrincipal.precio1, FrmPrincipal.almacenamiento1, FrmPrincipal.grosor1, FrmPrincipal.ancho1, FrmPrincipal.alto1);
-        imprimirEquipo(FrmPrincipal.modelo2, FrmPrincipal.precio2, FrmPrincipal.almacenamiento2, FrmPrincipal.grosor2, FrmPrincipal.ancho2, FrmPrincipal.alto2);
-        imprimirEquipo(FrmPrincipal.modelo3, FrmPrincipal.precio3, FrmPrincipal.almacenamiento3, FrmPrincipal.grosor3, FrmPrincipal.ancho3, FrmPrincipal.alto3);
-        imprimirEquipo(FrmPrincipal.modelo4, FrmPrincipal.precio4, FrmPrincipal.almacenamiento4, FrmPrincipal.grosor4, FrmPrincipal.ancho4, FrmPrincipal.alto4);
+        imprimirEquipo(menuprincipal.modelo0, menuprincipal.precio0, menuprincipal.almacenamiento0, menuprincipal.grosor0, menuprincipal.ancho0, menuprincipal.alto0);
+        imprimirEquipo(menuprincipal.modelo1, menuprincipal.precio1, menuprincipal.almacenamiento1, menuprincipal.grosor1, menuprincipal.ancho1, menuprincipal.alto1);
+        imprimirEquipo(menuprincipal.modelo2, menuprincipal.precio2, menuprincipal.almacenamiento2, menuprincipal.grosor2, menuprincipal.ancho2, menuprincipal.alto2);
+        imprimirEquipo(menuprincipal.modelo3, menuprincipal.precio3, menuprincipal.almacenamiento3, menuprincipal.grosor3, menuprincipal.ancho3, menuprincipal.alto3);
+        imprimirEquipo(menuprincipal.modelo4, menuprincipal.precio4, menuprincipal.almacenamiento4, menuprincipal.grosor4, menuprincipal.ancho4, menuprincipal.alto4);
         txtReporte.setCaretPosition(0);
     }
 
